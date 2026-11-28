@@ -1,0 +1,11 @@
+# TODO(CD stage): stub. Build and push images to ECR, deploy to the 2-AZ ASG, run
+# scripts/smoke_test.sh against the new version, roll back on failure.
+name: cd
+on:
+  workflow_dispatch:
+
+jobs:
+  placeholder:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "CD stub. Nothing to do yet."

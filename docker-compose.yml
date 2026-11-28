@@ -1,0 +1,6 @@
+# TODO(Docker stage): stub. Compose needs at least one service, so this file is comments only for now.
+# Plan:
+#   db        postgres:16, volume, healthcheck
+#   backend   build ./backend, env from .env, depends_on db (healthy)
+#   frontend  build ./frontend, port 8080, depends_on backend
+# Never set DEV_AUTH=1 here.

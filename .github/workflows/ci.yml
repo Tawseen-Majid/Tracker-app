@@ -1,0 +1,13 @@
+# TODO(CI stage): stub. Replace this job with the real pipeline stages from docs/PIPELINE.md
+# (lint, test, SAST, dependency scan, secret scan, build, image scan, ...).
+# It only runs when started by hand, so it cannot fail pull requests while it is a stub.
+name: ci
+on:
+  workflow_dispatch:
+
+jobs:
+  placeholder:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "CI stub. Nothing to do yet."

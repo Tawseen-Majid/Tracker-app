@@ -1,0 +1,20 @@
+[tool.pytest.ini_options]
+testpaths = ["app", "tests"]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.coverage.run]
+source = ["app"]
+omit = ["*/tests/*", "app/seed.py"]
+
+[tool.coverage.report]
+fail_under = 0  # TODO(CI stage): raise to 70 once the parts are in
+show_missing = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B008", "E501"]
