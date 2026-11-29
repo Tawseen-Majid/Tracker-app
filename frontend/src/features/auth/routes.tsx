@@ -5,7 +5,6 @@ import LoginPage from './pages/LoginPage'
 import ProfilePage from './pages/ProfilePage'
 import RegisterPage from './pages/RegisterPage'
 
-// Slot `user-picker` {value, onChange, projectId?}: other features render it, Auth fills it.
 registerSlot('user-picker', UserPicker)
 
 const feature: Feature = {
