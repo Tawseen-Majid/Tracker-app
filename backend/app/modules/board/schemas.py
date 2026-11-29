@@ -1,11 +1,34 @@
-"""Part 4: Board: Pydantic request/response models. TODO(Part 4, Member 4).
+from pydantic import BaseModel, Field
 
-Shapes are frozen by contracts/openapi.yaml. Classes the original design used:
-  - CardOut
-  - ColumnOut
-  - BoardOut
-  - ColumnCreate
-  - ColumnUpdate
-  - ColumnOrder
-  - CardMove
-"""
+
+class CardOut(BaseModel):
+    ticket_id: int
+    position: int
+
+
+class ColumnOut(BaseModel):
+    id: int
+    name: str
+    position: int
+    cards: list[CardOut]
+
+
+class BoardOut(BaseModel):
+    columns: list[ColumnOut]
+
+
+class ColumnCreate(BaseModel):
+    name: str = Field(min_length=1, max_length=50)
+
+
+class ColumnUpdate(BaseModel):
+    name: str = Field(min_length=1, max_length=50)
+
+
+class ColumnOrder(BaseModel):
+    column_ids: list[int]
+
+
+class CardMove(BaseModel):
+    column_id: int
+    position: int = Field(ge=0)
