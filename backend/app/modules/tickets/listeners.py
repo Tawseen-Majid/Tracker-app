@@ -1,6 +1,9 @@
-"""Part 3: Tickets: event listeners. TODO(Part 3, Member 3).
+"""Event handlers. Imported by router.py so they register at startup."""
 
-Register handlers with `@on("<event>")` from app.core.events (names in contracts/events.md).
-Handlers run inside the caller's DB session and must NOT commit.
-Handlers the original design had: @on("project.deleted")
-"""
+from app.core.events import on
+from app.modules.tickets import service
+
+
+@on("project.deleted")
+def _project_deleted(payload: dict, db) -> None:
+    service.delete_project_tickets(db, payload["project_id"])
