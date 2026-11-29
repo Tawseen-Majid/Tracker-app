@@ -1,6 +1,57 @@
-import { Stub } from '../../../shared/Stub'
+import { useState } from 'react'
+import type { FormEvent } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { getErrorMessage } from '../../../shared/errors'
+import { Button, Input } from '../../../shared/ui'
+import { login } from '../api'
 
-// TODO(Part 1 (Member 1)): build this. Keep the export name; routes.tsx imports it.
 export default function LoginPage() {
-  return <Stub part="Part 1 (Member 1)" file="features/auth/pages/LoginPage.tsx" />
+  const nav = useNavigate()
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
+
+  async function submit(e: FormEvent) {
+    e.preventDefault()
+    setBusy(true)
+    setError('')
+    try {
+      await login({ email, password })
+      nav('/projects')
+    } catch (err) {
+      setError(getErrorMessage(err))
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <form className="card stack auth-page" onSubmit={submit}>
+      <h1>Log in</h1>
+      <Input
+        label="Email"
+        type="email"
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+        required
+      />
+      <Input
+        label="Password"
+        type="password"
+        value={password}
+        onChange={(e) => setPassword(e.target.value)}
+        required
+      />
+      {error && (
+        <div className="error" role="alert">
+          {error}
+        </div>
+      )}
+      <Button disabled={busy}>Log in</Button>
+      <span className="muted">
+        No account? <Link to="/register">Register</Link>
+      </span>
+    </form>
+  )
 }
