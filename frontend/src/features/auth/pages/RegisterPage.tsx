@@ -2,7 +2,7 @@ import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { getErrorMessage } from '../../../shared/errors'
-import { Button, Input } from '../../../shared/ui'
+import { Button, Input, Logo } from '../../../shared/ui'
 import { login, register } from '../api'
 
 export default function RegisterPage() {
@@ -31,7 +31,11 @@ export default function RegisterPage() {
 
   return (
     <form className="card stack auth-page" onSubmit={submit}>
-      <h1>Create account</h1>
+      <Logo size={56} />
+      <div className="auth-head">
+        <h1>Create account</h1>
+        <p className="muted">Start tracking your team's work in minutes.</p>
+      </div>
       <Input label="Name" value={form.name} onChange={set('name')} required />
       <Input label="Email" type="email" value={form.email} onChange={set('email')} required />
       <Input

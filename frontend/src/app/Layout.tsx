@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { NavLink, Navigate, Outlet, useLocation } from 'react-router-dom'
+import { LogoMark } from '../shared/ui/Logo'
 import { Spinner } from '../shared/ui/Spinner'
 import type { Project } from '../shared/types'
 import { navItems, projectNavItems } from './features'
@@ -36,7 +37,10 @@ export function Layout() {
   return (
     <div className="shell">
       <aside className="sidebar">
-        <div className="brand">Tracker</div>
+        <div className="brand">
+          <LogoMark size={28} />
+          <span>Tracker</span>
+        </div>
         <nav>
           {navItems.map((i) => (
             <NavLink key={i.to} to={i.to}>

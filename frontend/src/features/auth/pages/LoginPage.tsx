@@ -2,7 +2,7 @@ import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { getErrorMessage } from '../../../shared/errors'
-import { Button, Input } from '../../../shared/ui'
+import { Button, Input, Logo } from '../../../shared/ui'
 import { login } from '../api'
 
 export default function LoginPage() {
@@ -28,7 +28,11 @@ export default function LoginPage() {
 
   return (
     <form className="card stack auth-page" onSubmit={submit}>
-      <h1>Log in</h1>
+      <Logo size={56} />
+      <div className="auth-head">
+        <h1>Log in</h1>
+        <p className="muted">Welcome back. Sign in to your workspace.</p>
+      </div>
       <Input
         label="Email"
         type="email"
