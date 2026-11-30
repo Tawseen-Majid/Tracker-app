@@ -4,4 +4,4 @@ The cross-module tests (tests/test_contract.py, test_integration.py, test_migrat
 stay skipped until all five parts say IMPLEMENTED = True.
 """
 
-IMPLEMENTED = False
+IMPLEMENTED = True
