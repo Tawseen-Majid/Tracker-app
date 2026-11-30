@@ -1,13 +1,18 @@
 :root {
-  --bg: #f3f5f9;
-  --surface: #fff;
-  --text: #1d2433;
-  --muted: #667085;
-  --border: #e3e7ee;
-  --primary: #3b5bdb;
-  --primary-dark: #2f49b0;
-  --primary-soft: #edf2ff;
-  --danger: #d6336c;
+  color-scheme: dark;
+  --bg: #0f1420;
+  --surface: #181f2e;
+  --surface-2: #212a3d;
+  --text: #e6e9f2;
+  --muted: #98a2b8;
+  --border: #2b3447;
+  --primary: #5c7cfa;
+  --primary-dark: #4263eb;
+  --primary-soft: #1e2a52;
+  --danger: #f06595;
+  --column-bg: #141a28;
+  --badge-bg: #2b3447;
+  --badge-text: #c1c8d8;
   --radius: 10px;
   --shadow-sm: 0 1px 2px rgb(16 24 40 / 6%);
   --shadow-md: 0 6px 16px rgb(16 24 40 / 12%);
@@ -50,7 +55,7 @@ h2 {
 .sidebar {
   width: 220px;
   flex: none;
-  background: #1d2433;
+  background: #0b101b;
   color: #fff;
   padding: 16px;
   display: flex;
@@ -74,10 +79,10 @@ h2 {
   transition: background 0.15s;
 }
 .sidebar a:hover {
-  background: #262f45;
+  background: #161d2e;
 }
 .sidebar a.active {
-  background: #313b54;
+  background: #1f2a42;
   color: #fff;
 }
 .sidebar .link {
@@ -164,7 +169,7 @@ textarea:focus-visible {
   color: var(--text);
 }
 .btn-secondary:hover:not(:disabled) {
-  background: #f1f3f8;
+  background: var(--surface-2);
 }
 .btn-danger {
   background: var(--danger);
@@ -197,7 +202,8 @@ select.plain {
   border-radius: 8px;
   padding: 8px 10px;
   font: inherit;
-  background: #fff;
+  background: var(--surface-2);
+  color: var(--text);
 }
 .field-error,
 .error {
@@ -207,7 +213,7 @@ select.plain {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(0, 0, 0, 0.6);
   display: grid;
   place-items: center;
   z-index: 50;
@@ -237,29 +243,29 @@ select.plain {
   font-size: 12px;
   font-weight: 600;
   line-height: 18px;
-  background: #eceff4;
-  color: #475467;
+  background: var(--badge-bg);
+  color: var(--badge-text);
   white-space: nowrap;
 }
 .badge-blue {
-  background: #dbe4ff;
-  color: #2f49b0;
+  background: #22305c;
+  color: #91a7ff;
 }
 .badge-orange {
-  background: #ffe8cc;
-  color: #b34700;
+  background: #4a3217;
+  color: #ffc078;
 }
 .badge-red {
-  background: #ffe0e6;
-  color: #b0204f;
+  background: #4a1f2e;
+  color: #faa2c1;
 }
 .badge-green {
-  background: #d3f9d8;
-  color: #237a37;
+  background: #1c3b27;
+  color: #8ce99a;
 }
 .badge-purple {
-  background: #ece4ff;
-  color: #5f3dc4;
+  background: #2e2552;
+  color: #b197fc;
 }
 .avatar {
   display: inline-grid;
@@ -268,7 +274,7 @@ select.plain {
   border-radius: 50%;
   color: #fff;
   font-weight: 600;
-  box-shadow: 0 0 0 2px #fff;
+  box-shadow: 0 0 0 2px var(--surface);
 }
 .toasts {
   position: fixed;
@@ -332,10 +338,10 @@ th {
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--muted);
-  background: #fafbfd;
+  background: var(--surface-2);
 }
 tbody tr:hover {
-  background: #fafbff;
+  background: var(--surface-2);
 }
 tbody tr:last-child td {
   border-bottom: 0;
@@ -352,7 +358,7 @@ tbody tr:last-child td {
   padding: 4px 4px 16px;
 }
 .column {
-  background: #e9edf5;
+  background: var(--column-bg);
   border-radius: 14px;
   width: 320px;
   flex: none;
@@ -375,7 +381,7 @@ tbody tr:last-child td {
   font-size: 13px;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #475467;
+  color: var(--muted);
 }
 .column-title {
   display: inline-flex;
@@ -383,7 +389,7 @@ tbody tr:last-child td {
   gap: 8px;
 }
 .count-pill {
-  background: #fff;
+  background: var(--surface-2);
   border-radius: 999px;
   padding: 0 8px;
   font-size: 12px;
@@ -411,7 +417,7 @@ tbody tr:last-child td {
   gap: 12px;
 }
 .column-empty {
-  border: 2px dashed #ced4e0;
+  border: 2px dashed var(--border);
   border-radius: 10px;
   padding: 18px;
   text-align: center;
@@ -560,7 +566,7 @@ tbody tr:last-child td {
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 8px 10px;
-  background: #fff;
+  background: var(--surface-2);
 }
 .muted {
   color: var(--muted);
@@ -577,6 +583,6 @@ tbody tr:last-child td {
   padding: 1px 8px;
   font-size: 12px;
   font-weight: 600;
-  background: #eceff4;
-  color: #475467;
+  background: var(--badge-bg);
+  color: var(--badge-text);
 }

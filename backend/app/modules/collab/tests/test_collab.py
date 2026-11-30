@@ -40,6 +40,15 @@ def test_assignee_permissions(client, make_project, make_ticket):
     assert client.get(url, headers=as_user(3)).status_code == 200
 
 
+def test_only_reporter_can_change_assignee(client, make_project, make_ticket):
+    _, t = setup_ticket(make_project, make_ticket)  # reported by user 1
+    url = f"{T}/{t['id']}/assignee"
+    r = client.put(url, json={"user_id": 3}, headers=as_user(2))  # member, not the reporter
+    assert r.status_code == 403
+    assert client.get(url).json()["assignee_id"] is None
+    assert client.put(url, json={"user_id": 2}).status_code == 200  # reporter
+
+
 def test_comment_crud_and_permissions(client, make_project, make_ticket):
     _, t = setup_ticket(make_project, make_ticket)
     url = f"{T}/{t['id']}/comments"

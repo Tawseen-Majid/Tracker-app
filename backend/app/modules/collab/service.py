@@ -28,6 +28,8 @@ def _ticket_and_role(db: Session, ticket_id: int, user_id: int, min_role: str) -
 # ---- assignee ----------------------------------------------------------------
 def set_assignee(db: Session, ticket_id: int, actor_id: int, assignee_id: int | None) -> dict:
     ticket, _ = _ticket_and_role(db, ticket_id, actor_id, "member")
+    if ticket["reporter_id"] != actor_id:
+        raise forbidden("Only the ticket reporter can change the assignee")
     pid = ticket["project_id"]
     if assignee_id is not None and projects_service.get_role(db, pid, assignee_id) is None:
         raise AppError("invalid_assignee", "Assignee must be a member of the project", 422)

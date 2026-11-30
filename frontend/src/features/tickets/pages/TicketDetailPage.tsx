@@ -164,8 +164,11 @@ export default function TicketDetailPage() {
               name="ticket-assignee-field"
               ticketId={t.id}
               projectId={t.project_id}
-              disabled={!editable}
+              disabled={!editable || t.reporter_id !== me.data?.id}
             />
+            {t.reporter_id !== me.data?.id && (
+              <span className="muted">Only the reporter can change the assignee</span>
+            )}
           </div>
           <div className="field">
             <label>Reporter</label>
