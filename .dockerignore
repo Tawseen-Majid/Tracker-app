@@ -1,12 +1,10 @@
 .git
 **/node_modules
-**/.venv
-**/__pycache__
-**/.pytest_cache
-**/.ruff_cache
 **/dist
 **/coverage
+**/.eslintcache
 .env
 .env.*
 !.env.example
 *.zip
+Dockerfile

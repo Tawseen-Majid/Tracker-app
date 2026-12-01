@@ -1,6 +1,56 @@
-# TODO(Docker stage): stub. Compose needs at least one service, so this file is comments only for now.
-# Plan:
-#   db        postgres:16, volume, healthcheck
-#   backend   build ./backend, env from .env, depends_on db (healthy)
-#   frontend  build ./frontend, port 8080, depends_on backend
-# Never set DEV_AUTH=1 here.
+# Local stack: docker compose up --build   ->   http://localhost:8080
+# Copy .env.example to .env first. Never set DEV_AUTH=1 here.
+x-backend-env: &backend-env
+  DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+  JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env}
+  CORS_ORIGINS: http://localhost:8080
+  AUTO_CREATE_TABLES: "0"
+  DEV_AUTH: "0"
+  LOG_LEVEL: INFO
+
+services:
+  db:
+    image: postgres:16.6-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - trackerdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  migrate:
+    build: ./backend
+    command: ["alembic", "upgrade", "head"]
+    environment: *backend-env
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+  backend:
+    build: ./backend
+    environment: *backend-env
+    ports:
+      - "8000:8000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "8080:8080"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  trackerdata:
