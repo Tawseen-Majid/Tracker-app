@@ -1,4 +1,4 @@
-
+#!/usr/bin/env bash
 set -euo pipefail
 
 TAG="${1:?usage: deploy.sh IMAGE_TAG}"

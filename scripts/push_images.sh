@@ -1,3 +1,4 @@
+#!/usr/bin/env bash
 set -euo pipefail
 
 VERSION="${1:?usage: push_images.sh <version> <git-sha>}"

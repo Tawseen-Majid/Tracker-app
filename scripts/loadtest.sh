@@ -1,3 +1,4 @@
+#!/usr/bin/env bash
 set -euo pipefail
 
 BASE_URL="${1:?usage: loadtest.sh BASE_URL [duration_seconds] [concurrency]}"

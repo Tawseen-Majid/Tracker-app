@@ -1,4 +1,4 @@
-
+#!/usr/bin/env bash
 set -euo pipefail
 exec > >(tee -a /var/log/tracker-bootstrap.log) 2>&1
 
