@@ -1,0 +1,44 @@
+
+services:
+  migrate:
+    image: ${ECR_REGISTRY}/tracker-backend:${IMAGE_TAG}
+    command: ["alembic", "upgrade", "head"]
+    env_file: /opt/tracker/app.env
+    restart: "no"
+    logging:
+      driver: awslogs
+      options:
+        awslogs-region: ${AWS_REGION}
+        awslogs-group: /tracker/backend
+        awslogs-stream: ${INSTANCE_ID}-migrate
+
+  backend:
+    image: ${ECR_REGISTRY}/tracker-backend:${IMAGE_TAG}
+    env_file: /opt/tracker/app.env
+    ports:
+      - "8000:8000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+    logging:
+      driver: awslogs
+      options:
+        awslogs-region: ${AWS_REGION}
+        awslogs-group: /tracker/backend
+        awslogs-stream: ${INSTANCE_ID}-backend
+
+  frontend:
+    image: ${ECR_REGISTRY}/tracker-frontend:${IMAGE_TAG}
+    ports:
+      - "8080:8080"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+    logging:
+      driver: awslogs
+      options:
+        awslogs-region: ${AWS_REGION}
+        awslogs-group: /tracker/frontend
+        awslogs-stream: ${INSTANCE_ID}-frontend
