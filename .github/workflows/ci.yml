@@ -137,7 +137,7 @@ jobs:
       - name: Make coverage paths relative to the repo root
         run: |
           sed -i 's|filename="|filename="backend/app/|g' backend/coverage.xml
-      - uses: SonarSource/sonarqube-scan-action@v5.0.0
+      - uses: SonarSource/sonarqube-scan-action@v8.5.1
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         # sonar-project.properties sets sonar.qualitygate.wait=true: a failed gate fails this job.
