@@ -115,7 +115,7 @@ jobs:
       - name: Frontend tests (Vitest, thresholds in vite.config.ts)
         run: npx vitest run --coverage --coverage.reporter=text --coverage.reporter=lcov
         working-directory: frontend
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: coverage
           path: |
@@ -184,7 +184,7 @@ jobs:
           outputs: type=docker,dest=/tmp/${{ matrix.service }}.tar
           cache-from: type=gha,scope=${{ matrix.service }}
           cache-to: type=gha,mode=max,scope=${{ matrix.service }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: image-${{ matrix.service }}
           path: /tmp/${{ matrix.service }}.tar
