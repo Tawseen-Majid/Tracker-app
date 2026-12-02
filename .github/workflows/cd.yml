@@ -1,11 +1,71 @@
-# TODO(CD stage): stub. Build and push images to ECR, deploy to the 2-AZ ASG, run
-# scripts/smoke_test.sh against the new version, roll back on failure.
 name: cd
+
 on:
-  workflow_dispatch:
+  workflow_run:
+    workflows: [ci]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+  actions: read
+  id-token: write
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
 
 jobs:
-  placeholder:
+  push-image:
+    name: 11. Push image to ECR
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.ver.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+      - name: Semantic version = VERSION file (major.minor) + CI run number (patch)
+        id: ver
+        run: echo "version=v$(tr -d '[:space:]' < VERSION).${{ github.event.workflow_run.run_number }}" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: image-*
+          path: /tmp/images
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+      - name: Load the scanned images
+        run: |
+          docker load -i /tmp/images/image-backend/backend.tar
+          docker load -i /tmp/images/image-frontend/frontend.tar
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_CI_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+      - name: Tag with git SHA and version, push
+        env:
+          ECR_REGISTRY: ${{ steps.ecr.outputs.registry }}
+          AWS_REGION: ${{ vars.AWS_REGION }}
+        run: scripts/push_images.sh "${{ steps.ver.outputs.version }}" "${{ github.event.workflow_run.head_sha }}"
+
+  deploy:
+    name: 12. Rolling deploy, smoke test, auto rollback
+    needs: push-image
     runs-on: ubuntu-latest
     steps:
-      - run: echo "CD stub. Nothing to do yet."
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - name: Deploy (instance refresh), smoke test the ALB, roll back on failure
+        env:
+          AWS_REGION: ${{ vars.AWS_REGION }}
+          ASG_NAME: ${{ vars.ASG_NAME }}
+          ALB_URL: ${{ vars.ALB_URL }}
+        run: scripts/deploy.sh "${{ needs.push-image.outputs.version }}"
