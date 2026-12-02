@@ -1,3 +1,5 @@
+> **Status note.** This guide is the original onboarding for the five-part scaffold and is kept for reference. All five parts are now implemented, the CI/CD pipeline and the AWS deployment are in place. For running, deploying and operating the project, start with `README.md`, `docs/PIPELINE.md` and `docs/AWS_DEPLOYMENT.md`.
+
 # Getting started (for the five members)
 
 ## 1. First commit (one person, once)

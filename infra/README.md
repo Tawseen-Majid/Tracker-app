@@ -1,10 +1,9 @@
 # infra/
 
-TODO(AWS stage). Infrastructure as code for the target environment:
+The AWS environment is built with the AWS CLI, as the brief allows, and every step is documented so it can be rebuilt exactly:
 
-- VPC with 2 availability zones (public and private subnets)
-- Application Load Balancer, Auto Scaling Group across both AZs
-- RDS PostgreSQL (Multi-AZ), ECR repositories, CloudWatch logs and alarms
-- Secrets in SSM Parameter Store or Secrets Manager, never in git
+- **[`docs/AWS_DEPLOYMENT.md`](../docs/AWS_DEPLOYMENT.md)**: VPC, subnets, route tables, security groups, ECR, RDS, IAM and OIDC, launch template, load balancer, Auto Scaling Group, monitoring, first deploy, demonstrations and troubleshooting.
+- **[README, Tear everything down](../README.md#tear-everything-down)**: how to remove all of it when grading is finished.
+- **[`docs/ARCHITECTURE.md`](../docs/ARCHITECTURE.md)**: the network design and why.
 
-Put the code in `infra/terraform/` (or the tool the group picks). `*.tfstate` is git-ignored.
+`infra/terraform/` is intentionally empty; the group chose the CLI approach. Generated policy JSON files (`gh-trust.json`, `ci-policy.json`, ...) are created in a scratch folder outside the repository and are not committed. `*.tfstate` is git-ignored.
