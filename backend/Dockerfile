@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 # Stage 1: build the virtualenv with all dependencies.
-FROM python:3.12.16-slim-trixie AS builder
+FROM python:3.15.2-slim-trixie AS builder
 WORKDIR /build
 RUN python -m venv /opt/venv
 ENV PATH="/opt/venv/bin:$PATH"
@@ -8,7 +8,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Stage 2: small runtime image, non-root user, no build tools.
-FROM python:3.12.16-slim-trixie
+FROM python:3.15.2-slim-trixie
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PATH="/opt/venv/bin:$PATH"
