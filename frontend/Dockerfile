@@ -1,5 +1,5 @@
 # Stage 1: build the static site.
-FROM node:22.23.2-alpine3.24 AS build
+FROM node:26.13.1-alpine3.24 AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
