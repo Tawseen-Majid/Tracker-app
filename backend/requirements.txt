@@ -1,6 +1,6 @@
 # Runtime dependencies (pinned). Add new libraries here in a small PR.
 fastapi==0.165.0
-uvicorn[standard]==0.54.0
+uvicorn[standard]==0.55.0
 SQLAlchemy==2.1.9
 psycopg[binary]==3.3.9
 pydantic==2.14.4
