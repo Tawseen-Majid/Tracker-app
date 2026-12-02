@@ -1,0 +1,35 @@
+name: rollback
+
+on:
+  workflow_dispatch:
+    inputs:
+      image_tag:
+        description: "Image tag to deploy (for example v1.0.6)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  rollback:
+    name: Roll back to ${{ inputs.image_tag }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - name: Deploy the chosen tag
+        env:
+          AWS_REGION: ${{ vars.AWS_REGION }}
+          ASG_NAME: ${{ vars.ASG_NAME }}
+          ALB_URL: ${{ vars.ALB_URL }}
+          IMAGE_TAG: ${{ inputs.image_tag }}
+        run: scripts/deploy.sh "${IMAGE_TAG}"
