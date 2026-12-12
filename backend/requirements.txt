@@ -1,5 +1,5 @@
 # Runtime dependencies (pinned). Add new libraries here in a small PR.
-fastapi==0.165.0
+fastapi==0.166.0
 uvicorn[standard]==0.54.0
 SQLAlchemy==2.1.9
 psycopg[binary]==3.3.9
